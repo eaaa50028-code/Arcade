@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NEON ARCADE | Sala de Mini Juegos Retro-Futurista 60 FPS</title>
+  <meta name="description" content="Plataforma de 24 mini juegos arcade retro-futuristas a 60 FPS con estética cyberpunk, pixel art, efectos de sonido chiptune sintetizados y scanlines CRT.">
+
+  <!-- Fuentes Google: Press Start 2P, VT323 & Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Hoja de Estilos Principal -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- EFECTOS CRT Y FONDO CYBERPUNK -->
+  <div class="crt-overlay" id="crtOverlay"></div>
+  <div class="crt-vignette"></div>
+  <div class="cyber-grid"></div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app-container">
+
+    <!-- ENCABEZADO -->
+    <header>
+      <div class="top-bar">
+        <div class="system-status">
+          <div class="status-dot"></div>
+          <span>NEO-CORE // 60 FPS ONLINE</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="retro-toggle-btn" id="soundToggleBtn" title="Alternar Sonido FX">
+            <span id="soundIcon">🔊</span> SONIDO: <span id="soundStatusText">ON</span>
+          </button>
+          <button class="retro-toggle-btn" id="crtToggleBtn" title="Alternar Filtro CRT">
+            <span>📺</span> CRT: <span id="crtStatusText">ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-wrapper">
+        <h1 class="main-title">NEON ARCADE</h1>
+        <div class="subtitle">◄ SALA DE MINI JUEGOS CYBERPUNK 8-BIT ►</div>
+      </div>
+    </header>
+
+    <!-- PANEL DE BÚSQUEDA Y FILTROS POR CATEGORÍA -->
+    <section class="controls-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="retro-input" 
+            placeholder="BUSCAR JUEGO (EJ. SNAKE, PONG, INVADERS, RACER)..." 
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+        <div class="games-counter" id="gamesCounter">
+          24 / 24 JUEGOS DISPONIBLES
+        </div>
+      </div>
+
+      <div class="categories-row">
+        <span class="filter-label">CATEGORÍAS:</span>
+        <button class="filter-chip active" data-category="Todos">★ TODOS</button>
+        <button class="filter-chip" data-category="Acción">⚔ ACCIÓN</button>
+        <button class="filter-chip" data-category="Retro">🕹 RETRO</button>
+        <button class="filter-chip" data-category="Puzle">🧩 PUZLE</button>
+        <button class="filter-chip" data-category="Deporte">⚽ DEPORTE</button>
+        <button class="filter-chip" data-category="Espacio">🚀 ESPACIO</button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE 24 JUEGOS SIN HUECOS -->
+    <main>
+      <div class="games-section-header">
+        <div class="section-title">CATÁLOGO DE MÁQUINAS ARCADE</div>
+        <div style="font-family: var(--font-retro); font-size: 18px; color: var(--neon-cyan);">
+          SELECCIONA CUALQUIERA Y JUEGA AL INSTANTE
+        </div>
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <!-- Renderizado dinámicamente con JS sin espacios vacíos -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- MODAL / GABINETE ARCADE DE ALTO RENDIMIENTO -->
+  <div class="arcade-modal" id="arcadeModal">
+    <div class="cabinet-container">
+      
+      <!-- Cabecera del Gabinete -->
+      <div class="cabinet-header">
+        <div class="cabinet-title-group">
+          <span style="color: var(--neon-pink); font-size: 13px;">▶</span>
+          <div class="cabinet-game-title" id="modalGameTitle">CYBER SNAKE</div>
+          <div class="cabinet-game-tag" id="modalGameGenre">RETRO</div>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn">✖ CERRAR</button>
+      </div>
+
+      <!-- Pantalla interna de Juego (Canvas 60 FPS) -->
+      <div class="cabinet-screen-wrapper">
+        <div class="screen-hud">
+          <div class="hud-score">SCORE: <span id="hudScoreVal">0000</span></div>
+          <div class="hud-highscore">HI: <span id="hudHighScoreVal">0000</span></div>
+          <div class="hud-lives">VIDAS: <span id="hudLivesVal">❤❤❤</span></div>
+        </div>
+
+        <canvas id="gameCanvas" class="game-screen-canvas" width="560" height="360"></canvas>
+
+        <!-- D-Pad y Botones Táctiles para Móviles / Tablets -->
+        <div class="virtual-dpad-container" id="virtualControls">
+          <div class="touch-dpad">
+            <button class="touch-btn up" id="touchUp">▲</button>
+            <button class="touch-btn left" id="touchLeft">◀</button>
+            <button class="touch-btn right" id="touchRight">▶</button>
+            <button class="touch-btn down" id="touchDown">▼</button>
+          </div>
+          <div class="touch-action-group">
+            <button class="touch-action-btn" id="touchActionA">A</button>
+            <button class="touch-action-btn" id="touchActionB">B</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Controles y Atajos -->
+      <div class="cabinet-controls-bar">
+        <div class="control-actions">
+          <button class="arcade-btn" id="pauseGameBtn">⏸ PAUSA</button>
+          <button class="arcade-btn btn-reset" id="resetGameBtn">🔄 REINICIAR</button>
+          <button class="arcade-btn" id="gameMuteBtn">🔇 MUTE</button>
+        </div>
+
+        <div class="instructions-bar" id="gameInstructions">
+          [FLECHAS / WASD] Controlar • [ESPACIO] Acción
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER RETRO -->
+  <footer>
+    <div class="footer-content">
+      
+      <!-- Contador de Créditos -->
+      <div class="coin-slot-widget">
+        <div class="coin-text" id="coinCounterText">INSERT COIN: 99</div>
+        <button class="insert-coin-btn" id="insertCoinBtn">+ COIN</button>
+      </div>
+
+      <!-- Créditos -->
+      <div class="dev-credits">
+        NEON ARCADE &copy; 2026 // TURBO 60 FPS ENGINE // <span>♥ RETRO GAMING</span>
+      </div>
+
+      <!-- Enlaces Sociales Pixelados -->
+      <div class="social-links">
+        <a href="#github" class="pixel-social-icon" title="GitHub" onclick="event.preventDefault(); window.SoundEngine.playBeep(440, 0.05);">GH</a>
+        <a href="#twitter" class="pixel-social-icon" title="X / Twitter" onclick="event.preventDefault(); window.SoundEngine.playBeep(520, 0.05);">TW</a>
+        <a href="#discord" class="pixel-social-icon" title="Discord" onclick="event.preventDefault(); window.SoundEngine.playBeep(660, 0.05);">DC</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ARCHIVOS JAVASCRIPT MODULARES -->
+  <script src="js/audio.js"></script>
+  <script src="js/games-data.js"></script>
+  <script src="js/thumbnails.js"></script>
+  <script src="js/games-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
